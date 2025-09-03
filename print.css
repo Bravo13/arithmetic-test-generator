@@ -1,0 +1,32 @@
+/* public/print.css */
+
+@page {
+  size: A4 portrait;
+  margin: 1cm;
+}
+
+@media print {
+  /* ховаємо все */
+  body * {
+    visibility: hidden;
+  }
+  /* показуємо тільки контейнер .sheet та його вміст */
+  .sheet, .sheet * {
+    visibility: visible;
+  }
+  /* грід із колонками по центру */
+  .sheet {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: grid !important;
+    grid-auto-rows: auto;
+    grid-gap: 1cm;
+    justify-content: center;
+  }
+  /* додаткові відступи всередині таблиці */
+  .example-column td {
+    padding: 4px 8px;
+  }
+}
